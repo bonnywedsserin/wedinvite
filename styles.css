@@ -775,8 +775,8 @@ html.envelope-pending .pages {
 }
 .card .embossed-art {
   position: relative;
-  --name-gap: 0px;
-  --names-width: 100%;
+  --name-gap: 15px;
+  --names-width: 90%;
 }
 
 /* Separate name layers */
@@ -884,69 +884,43 @@ height: 36px;
     transform: translateY(-25px);
   }
 }
-.card .embossed-art {
-  --serin-name-gap: 10px;
-  padding-block: var(--serin-name-gap);
+.card .embossed-art::before,
+.card .embossed-art::after {
+  content: none;
 }
 
 .card .embossed-art > img {
-  width: var(--names-width, 100%);
-  max-width: none;
-  height: auto;
+  clip-path: none;
+}
+.card .embossed-art {
   position: relative;
-  left: 50%;
-  margin-inline: 0;
-  transform: translateX(-50%);
-  clip-path: polygon(
-    43.75% 38.5%, 46.875% 38.5%, 49% 35%,
-    55.625% 35%, 55.625% 55.167%, 43.75% 55.167%
-  );
+  --name-spread: 14px;
 }
 
+/* Keep the ampersand in the original image position. */
+.card .embossed-art > img {
+  clip-path: inset(36.5% 0 42.5%);
+}
+
+/* Reuse the same WebP for the two name rows. */
 .card .embossed-art::before,
 .card .embossed-art::after {
   content: "";
   position: absolute;
   left: 50%;
-  top: var(--serin-name-gap);
+  top: 50%;
   width: var(--names-width, 100%);
-  height: calc(100% - 2 * var(--serin-name-gap));
+  height: auto;
+  aspect-ratio: 1600 / 660;
   background: url("assets/embossed-names.webp") center / 100% 100% no-repeat;
 }
 
 .card .embossed-art::before {
-  clip-path: polygon(
-    0 0, 100% 0, 100% 38.5%, 55.625% 38.5%,
-    55.625% 35%, 49% 35%, 46.875% 38.5%, 0 38.5%
-  );
-  transform: translate(-50%, calc(-1 * var(--serin-name-gap)));
+  clip-path: inset(0 0 63.5%);
+  transform: translate(-50%, calc(-50% - var(--name-spread)));
 }
 
 .card .embossed-art::after {
-  clip-path: inset(55.167% 0 0);
-  transform: translate(-50%, var(--serin-name-gap));
-}
-.card .wedding-details h1.embossed-art {
-  --names-width: 100%;
-  --serin-name-gap: 14px;
-  margin-block: -8px -6px;
-}
-
-.card .wedding-details .embossed-art + .wedding-family {
-  margin-top: 0px;
-}
-.card .wedding-details h1.embossed-art {
-  --name-layout-padding: 12px;
-  --serin-name-gap: 20px;
-  padding-block: var(--name-layout-padding);
-}
-
-.card .embossed-art::before,
-.card .embossed-art::after {
-  top: var(--name-layout-padding);
-  height: calc(100% - 2 * var(--name-layout-padding));
-}
-.cover > .mast > .covernames .bride-name,
-.cover > .mast > .covernames .groom-name {
-  -webkit-text-stroke: .7px currentColor;
+  clip-path: inset(57.5% 0 0);
+  transform: translate(-50%, calc(-50% + var(--name-spread)));
 }
