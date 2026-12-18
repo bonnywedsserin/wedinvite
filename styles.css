@@ -924,3 +924,9 @@ height: 36px;
   clip-path: inset(57.5% 0 0);
   transform: translate(-50%, calc(-50% + var(--name-spread)));
 }
+@media (max-width: 767px) {
+  .cover > .mast > .covernames {
+    display: flex;
+    justify-content: center;
+  }
+}
